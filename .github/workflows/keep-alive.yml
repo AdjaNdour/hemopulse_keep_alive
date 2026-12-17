@@ -1,0 +1,22 @@
+name: HemoPulse Keep Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check HemoPulse availability
+        run: |
+          URL="https://hemopulse.onrender.com/"
+
+          if curl -fsSL --max-time 30 "$URL" -o /dev/null; then
+            echo "HemoPulse est accessible"
+          else
+            echo "Erreur de connexion à HemoPulse"
+            exit 1
+          fi
